@@ -12,7 +12,7 @@ import {
   IonAvatar,
   IonIcon,
 } from "@ionic/react";
-import { timeOutline, locationOutline } from "ionicons/icons";
+import { timeOutline } from "ionicons/icons";
 import { SportsEvent } from "../../services/football.service";
 
 interface Props {
@@ -21,6 +21,7 @@ interface Props {
 
 function formatDate(dateStr: string): string {
   try {
+    if (!dateStr) return "";
     const [year, month, day] = dateStr.split("-").map(Number);
     const date = new Date(year, month - 1, day);
     return date.toLocaleDateString("es", {
@@ -38,72 +39,20 @@ function formatTime(timeStr: string): string {
   return timeStr.substring(0, 5);
 }
 
-function getStatusColor(status?: string): string {
-  switch (status) {
-    case "FT":
-      return "medium";
-    case "NS":
-      return "primary";
-    case "1H":
-    case "2H":
-    case "HT":
-      return "success";
-    case "PST":
-      return "warning";
-    default:
-      return "medium";
-  }
-}
-
-function getStatusLabel(status?: string): string {
-  switch (status) {
-    case "FT":
-      return "Finalizado";
-    case "NS":
-      return "Por jugar";
-    case "1H":
-      return "1er Tiempo";
-    case "2H":
-      return "2do Tiempo";
-    case "HT":
-      return "Medio Tiempo";
-    case "PST":
-      return "Pospuesto";
-    default:
-      return status || "";
-  }
-}
-
 export function MatchCard({ match }: Props) {
-  const hasScore = match.intHomeScore !== null && match.intAwayScore !== null;
-  const statusColor = getStatusColor(match.strStatus);
-  const statusLabel = getStatusLabel(match.strStatus);
+  const hasScore = match.homeScore !== null && match.awayScore !== null;
 
   return (
     <IonCard style={{ margin: "0 0 12px 0" }}>
       <IonCardContent style={{ padding: "12px 16px" }}>
-        {/* Header: Liga + Estado */}
+        {/* Header: Liga + Fecha */}
         <IonRow
-          className="ion-align-items-center ion-justify-content-between"
+          className="ion-align-items-center"
           style={{ marginBottom: "12px" }}
         >
           <IonNote style={{ fontSize: "12px" }}>
-            {match.strLeague} · {formatDate(match.dateEvent)}
+            {match.league} · {formatDate(match.date)}
           </IonNote>
-          {statusLabel && (
-            <IonChip
-              color={statusColor}
-              style={{
-                height: "22px",
-                fontSize: "11px",
-                margin: 0,
-                "--padding-start": "8px",
-                "--padding-end": "8px",
-              }}
-            >
-              <IonLabel>{statusLabel}</IonLabel>
-            </IonChip>
-          )}
         </IonRow>
 
         {/* Equipos y marcador */}
@@ -116,7 +65,7 @@ export function MatchCard({ match }: Props) {
                 padding: "0 4px",
               }}
             >
-              {match.strHomeTeamBadge ? (
+              {match.homeTeamBadge ? (
                 <IonAvatar
                   style={{
                     width: "36px",
@@ -126,8 +75,8 @@ export function MatchCard({ match }: Props) {
                   }}
                 >
                   <img
-                    src={match.strHomeTeamBadge}
-                    alt={match.strHomeTeam}
+                    src={match.homeTeamBadge}
+                    alt={match.homeTeam}
                     style={{ objectFit: "contain" }}
                   />
                 </IonAvatar>
@@ -140,7 +89,7 @@ export function MatchCard({ match }: Props) {
                   lineHeight: "1.2",
                 }}
               >
-                {match.strHomeTeam}
+                {match.homeTeam}
               </IonText>
             </IonCol>
 
@@ -163,7 +112,7 @@ export function MatchCard({ match }: Props) {
                     letterSpacing: "2px",
                   }}
                 >
-                  {match.intHomeScore} - {match.intAwayScore}
+                  {match.homeScore} - {match.awayScore}
                 </IonText>
               ) : (
                 <>
@@ -175,7 +124,7 @@ export function MatchCard({ match }: Props) {
                       display: "block",
                     }}
                   >
-                    {formatTime(match.strTime) || "vs"}
+                    {formatTime(match.time) || "vs"}
                   </IonText>
                   <IonNote style={{ fontSize: "11px" }}>
                     <IonIcon
@@ -186,9 +135,7 @@ export function MatchCard({ match }: Props) {
                         marginRight: "2px",
                       }}
                     />
-                    {match.strTimeLocal
-                      ? formatTime(match.strTimeLocal) + " local"
-                      : "Hora por definir"}
+                    Hora por definir
                   </IonNote>
                 </>
               )}
@@ -201,7 +148,7 @@ export function MatchCard({ match }: Props) {
                 padding: "0 4px",
               }}
             >
-              {match.strAwayTeamBadge ? (
+              {match.awayTeamBadge ? (
                 <IonAvatar
                   style={{
                     width: "36px",
@@ -211,8 +158,8 @@ export function MatchCard({ match }: Props) {
                   }}
                 >
                   <img
-                    src={match.strAwayTeamBadge}
-                    alt={match.strAwayTeam}
+                    src={match.awayTeamBadge}
+                    alt={match.awayTeam}
                     style={{ objectFit: "contain" }}
                   />
                 </IonAvatar>
@@ -225,31 +172,21 @@ export function MatchCard({ match }: Props) {
                   lineHeight: "1.2",
                 }}
               >
-                {match.strAwayTeam}
+                {match.awayTeam}
               </IonText>
             </IonCol>
           </IonRow>
         </IonGrid>
 
-        {/* Venue */}
-        {match.strVenue && (
-          <IonRow
-            className="ion-align-items-center ion-justify-content-center"
-            style={{ marginTop: "10px" }}
-          >
-            <IonNote style={{ fontSize: "11px", textAlign: "center" }}>
-              <IonIcon
-                icon={locationOutline}
-                style={{
-                  fontSize: "12px",
-                  verticalAlign: "middle",
-                  marginRight: "3px",
-                }}
-              />
-              {match.strVenue}
-              {match.strCountry ? ` · ${match.strCountry}` : ""}
-            </IonNote>
-          </IonRow>
+        {/* Thumbnail del partido */}
+        {match.thumb && (
+          <div style={{ marginTop: "12px", borderRadius: "8px", overflow: "hidden" }}>
+            <img
+              src={match.thumb}
+              alt={match.event}
+              style={{ width: "100%", height: "120px", objectFit: "cover" }}
+            />
+          </div>
         )}
       </IonCardContent>
     </IonCard>

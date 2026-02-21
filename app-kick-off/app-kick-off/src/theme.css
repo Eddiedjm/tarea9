@@ -1,0 +1,629 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* ── Base ── */
+:root {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* ── Facebook global component tweaks ── */
+
+/* Remove IonContent inner padding for cleaner look */
+ion-content {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+}
+
+/* Facebook-style section header */
+.fb-section-header {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ion-color-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 16px 0 8px;
+}
+
+/* Facebook-style avatar circle */
+.fb-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--ion-color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  border: 3px solid var(--ion-card-background, #ffffff);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.fb-avatar-sm {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ion-color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Facebook-style info row */
+.fb-info-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ion-border-color, #dddfe2);
+}
+
+.fb-info-row:last-child {
+  border-bottom: none;
+}
+
+.fb-info-row ion-icon {
+  font-size: 20px;
+  color: var(--ion-color-medium);
+  flex-shrink: 0;
+}
+
+.fb-info-label {
+  font-size: 13px;
+  color: var(--ion-color-medium);
+  margin-bottom: 2px;
+}
+
+.fb-info-value {
+  font-size: 15px;
+  color: var(--ion-text-color);
+  font-weight: 400;
+}
+
+/* Facebook-style divider */
+.fb-divider {
+  height: 8px;
+  background: var(--ion-background-color);
+  margin: 0 -16px;
+}
+
+/* ── Facebook Header ── */
+.fb-header ion-toolbar {
+  --background: var(--ion-toolbar-background, #ffffff);
+  --border-color: var(--ion-border-color, #dddfe2);
+}
+
+.fb-logo-text {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ion-color-primary);
+  letter-spacing: -0.5px;
+  padding-inline-start: clamp(8px, 3vw, 16px);
+  padding-inline-end: 0;
+  text-align: left;
+}
+
+.fb-header-btn {
+  --color: var(--ion-text-color);
+  width: 34px;
+  height: 34px;
+  --padding-start: 0;
+  --padding-end: 0;
+  margin: 0 2px !important;
+}
+
+.fb-header-btn ion-icon {
+  font-size: 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fb-logo-text {
+    color: var(--ion-color-primary);
+  }
+  .fb-header-btn {
+    --color: #e4e6eb;
+  }
+}
+
+body.dark .fb-logo-text {
+  color: var(--ion-color-primary);
+}
+
+body.dark .fb-header-btn {
+  --color: #e4e6eb;
+}
+
+/* ── "What's on your mind?" bar ── */
+.fb-create-post-card {
+  margin-top: 4px !important;
+}
+
+.fb-thought-bubble {
+  flex: 1;
+  background: var(--ion-background-color, #f0f2f5);
+  border-radius: 20px;
+  padding: 9px 14px;
+  font-size: 14px;
+  color: var(--ion-color-medium);
+  border: 1px solid var(--ion-border-color, #dddfe2);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.fb-thought-bubble:active {
+  background: var(--ion-color-light-shade, #d3d5d8);
+}
+
+@media (prefers-color-scheme: dark) {
+  .fb-thought-bubble {
+    background: #3a3b3c;
+    border-color: #3e4042;
+  }
+  .fb-thought-bubble:active {
+    background: #4e4f50;
+  }
+}
+
+body.dark .fb-thought-bubble {
+  background: #3a3b3c;
+  border-color: #3e4042;
+}
+
+body.dark .fb-thought-bubble:active {
+  background: #4e4f50;
+}
+
+/* ── Quick Actions (horizontal scroll) ── */
+.fb-quick-actions-scroll {
+  display: flex;
+  gap: 10px;
+  padding: 8px 16px 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  flex-wrap: nowrap;
+  margin: 0;
+}
+
+.fb-quick-actions-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.fb-quick-action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  min-width: 70px;
+  flex-shrink: 0;
+  --ion-grid-column-padding: 0px;
+}
+
+.fb-quick-action-item:active .fb-quick-action-icon {
+  transform: scale(0.92);
+}
+
+.fb-quick-action-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+  margin: 0 auto;
+}
+
+.fb-quick-action-icon ion-icon {
+  font-size: 24px;
+}
+
+.fb-quick-action-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ion-text-color);
+  line-height: 1.2;
+  display: block;
+  margin-top: 4px;
+}
+
+/* ── Welcome Banner ── */
+.fb-welcome-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ion-background-color, #f0f2f5);
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fb-welcome-banner {
+    background: #3a3b3c;
+  }
+}
+
+body.dark .fb-welcome-banner {
+  background: #3a3b3c;
+}
+
+/* ── Reaction Bar (Like/Comment/Share) ── */
+.fb-reaction-bar {
+  display: flex;
+  border-top: 1px solid var(--ion-border-color, #dddfe2);
+  margin: 12px -16px -16px;
+  padding: 0;
+}
+
+.fb-reaction-bar ion-button {
+  flex: 1;
+  --padding-start: 0;
+  --padding-end: 0;
+  margin: 0;
+  height: 40px;
+  font-size: 13px;
+  font-weight: 600;
+  --color: var(--ion-color-medium);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.fb-reaction-bar ion-button ion-icon {
+  font-size: 18px;
+  margin-right: 5px;
+}
+
+/* ── Card Section Title ── */
+.fb-card-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ion-color-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 0 4px;
+}
+
+/* ── Facebook Context Menu (Action Sheet) ── */
+.fb-context-menu .action-sheet-group {
+  border-radius: 14px 14px 0 0 !important;
+  padding-bottom: 8px !important;
+}
+
+.fb-context-menu .action-sheet-title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--ion-text-color) !important;
+  padding: 18px 16px 10px !important;
+}
+
+.fb-context-menu .action-sheet-button {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  --color: var(--ion-text-color) !important;
+  min-height: 48px;
+  padding-left: 16px !important;
+}
+
+.fb-context-menu .action-sheet-button .action-sheet-icon {
+  font-size: 22px !important;
+  color: var(--ion-text-color) !important;
+  margin-right: 14px !important;
+}
+
+.fb-context-menu .action-sheet-destructive .action-sheet-icon {
+  color: var(--ion-color-danger) !important;
+}
+
+.fb-context-menu .action-sheet-cancel {
+  font-weight: 600 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fb-context-menu .action-sheet-group {
+    background: #242526 !important;
+  }
+  .fb-context-menu .action-sheet-button .action-sheet-icon {
+    color: #e4e6eb !important;
+  }
+}
+
+body.dark .fb-context-menu .action-sheet-group {
+  background: #242526 !important;
+}
+
+body.dark .fb-context-menu .action-sheet-button .action-sheet-icon {
+  color: #e4e6eb !important;
+}
+
+/* ── Indicador deslizante de tab activo (estilo Facebook) ── */
+.tab-indicator-track {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 44px;
+  height: 3px;
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0;
+  --ion-grid-column-padding: 0px;
+}
+
+html.md .tab-indicator-track {
+  bottom: 44px;
+}
+
+.tab-indicator-thumb {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  padding: 0;
+  margin: 0;
+  flex: none;
+  max-width: 50%;
+  --ion-grid-column-padding: 0px;
+}
+
+.tab-indicator-thumb::after {
+  content: "";
+  width: 28px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #1877f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  .tab-indicator-thumb::after {
+    background: #2d88ff;
+  }
+}
+
+body.dark .tab-indicator-thumb::after {
+  background: #2d88ff;
+}
+
+/* ══════════════════════════════════════════════════════════
+   Side-Menu (IonMenu) — Facebook style
+   ══════════════════════════════════════════════════════════ */
+
+/* Menu panel width & background */
+.fb-side-menu {
+  --width: 280px;
+  --background: var(--ion-card-background, #ffffff);
+}
+
+.fb-side-menu ion-content {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+/* ── User profile card at top ── */
+.fb-menu-profile {
+  --padding-start: 16px;
+  --padding-end: 12px;
+  --inner-padding-end: 0;
+  --min-height: 72px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.fb-menu-profile:active {
+  background: var(--ion-background-color, #f0f2f5);
+}
+
+.fb-menu-profile-label {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* ── Divider ── */
+.fb-menu-divider {
+  --min-height: 8px;
+  height: 8px;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  background: var(--ion-background-color, #f0f2f5);
+}
+
+/* ── Menu list ── */
+.fb-menu-list {
+  padding: 4px 0 !important;
+  background: transparent !important;
+}
+
+.fb-menu-list ion-item {
+  --background: transparent;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --inner-padding-end: 0;
+  --min-height: 48px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ion-text-color);
+}
+
+.fb-menu-list ion-item:active {
+  --background: var(--ion-background-color, #f0f2f5);
+}
+
+/* ── Rounded icon wrapper ── */
+.fb-menu-icon-wrapper {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(24, 119, 242, 0.1);
+  color: var(--ion-color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+/* ── Danger item (Cerrar Sesión) ── */
+.fb-menu-item-danger ion-label {
+  --color: var(--ion-color-danger) !important;
+}
+
+/* ── Footer ── */
+.fb-menu-footer {
+  border-top: 1px solid var(--ion-border-color, #dddfe2);
+  background: var(--ion-card-background, #ffffff);
+}
+
+.fb-menu-footer ion-toolbar {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 40px;
+}
+
+.fb-menu-footer-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ion-color-medium);
+  font-weight: 500;
+}
+
+/* ── Dark-mode overrides ── */
+@media (prefers-color-scheme: dark) {
+  .fb-side-menu {
+    --background: #242526;
+  }
+  .fb-menu-profile:active {
+    background: #3a3b3c;
+  }
+  .fb-menu-divider {
+    background: #3a3b3c;
+  }
+  .fb-menu-list ion-item:active {
+    --background: #3a3b3c;
+  }
+  .fb-menu-icon-wrapper {
+    background: rgba(45, 136, 255, 0.15);
+    color: #2d88ff;
+  }
+  .fb-menu-footer {
+    border-color: #3e4042;
+    background: #242526;
+  }
+}
+
+body.dark .fb-side-menu {
+  --background: #242526;
+}
+
+body.dark .fb-menu-profile:active {
+  background: #3a3b3c;
+}
+
+body.dark .fb-menu-divider {
+  background: #3a3b3c;
+}
+
+body.dark .fb-menu-list ion-item:active {
+  --background: #3a3b3c;
+}
+
+body.dark .fb-menu-icon-wrapper {
+  background: rgba(45, 136, 255, 0.15);
+  color: #2d88ff;
+}
+
+body.dark .fb-menu-footer {
+  border-color: #3e4042;
+  background: #242526;
+}
+
+/* ══════════════════════════════════════════════════════════
+   Global Dark Mode – body.dark overrides for cards, alerts
+   ══════════════════════════════════════════════════════════ */
+
+/* Cards */
+body.dark ion-card {
+  --background: #242526;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Alerts & Modals */
+body.dark ion-alert .alert-wrapper {
+  --background: #242526;
+  color: #e4e6eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  ion-alert .alert-wrapper {
+    --background: #242526;
+    color: #e4e6eb;
+  }
+}
+
+/* Login page – dark bg instead of white */
+body.dark .login-content {
+  --background: var(--ion-background-color) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .login-content {
+    --background: var(--ion-background-color) !important;
+  }
+}
+
+/* Reaction bar border */
+body.dark .fb-reaction-bar {
+  border-top-color: #3e4042;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fb-reaction-bar {
+    border-top-color: #3e4042;
+  }
+}
+
+/* Quick action label in dark */
+body.dark .fb-quick-action-label {
+  color: #e4e6eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fb-quick-action-label {
+    color: #e4e6eb;
+  }
+}

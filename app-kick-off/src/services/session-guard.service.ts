@@ -22,6 +22,9 @@ class SessionGuardService {
   /** Flag que indica si la sesión se está cerrando */
   isSessionClosing = false;
 
+  /** ID de sesión actual */
+  sessionId: string = "";
+
   /** Intervalo de verificación de sesión (5 minutos) */
   private checkInterval = 5 * 60 * 1000;
 
@@ -38,6 +41,12 @@ class SessionGuardService {
   init() {
     if (this.sessionCheckTimer) {
       clearInterval(this.sessionCheckTimer);
+    }
+
+    // Generar ID de sesión si no existe
+    if (!this.sessionId) {
+      this.sessionId = `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      console.log('[SessionGuard] New session ID:', this.sessionId);
     }
 
     // Verificar sesión cada 5 minutos
@@ -58,6 +67,7 @@ class SessionGuardService {
       this.sessionCheckTimer = null;
     }
     this.isSessionClosing = false;
+    this.sessionId = ""; // Resetear para que se genere nuevo ID en próximo login
     console.log('[SessionGuard] Cleaned up');
   }
 

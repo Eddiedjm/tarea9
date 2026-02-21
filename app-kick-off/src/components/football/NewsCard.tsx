@@ -12,7 +12,8 @@ interface Props {
 }
 
 export function NewsCard({ article }: Props) {
-  const imageUrl = article.images?.[0]?.url;
+  // Ahora usa el campo normalizado 'image' en lugar de 'images?.[0]?.url'
+  const imageUrl = article.image;
 
   return (
     <IonCard style={{ margin: "0 0 12px 0", borderRadius: "12px" }}>
@@ -51,6 +52,21 @@ export function NewsCard({ article }: Props) {
             year: "numeric",
           })}
         </p>
+        {article.url && article.url !== '#' && (
+          <a
+            href={article.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              fontSize: "12px",
+              color: "var(--ion-color-primary)",
+              display: "block",
+              marginTop: "8px",
+            }}
+          >
+            Leer más →
+          </a>
+        )}
       </IonCardContent>
     </IonCard>
   );
